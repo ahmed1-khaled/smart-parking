@@ -12,6 +12,10 @@ on:
       - ".github/workflows/smart-parking-validation.yml"
   workflow_dispatch:
 
+concurrency:
+  group: smart-parking-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
