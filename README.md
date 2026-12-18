@@ -15,8 +15,8 @@ A parking space monitoring project that detects occupied and free spaces, tracks
 
 - Python 3.8 or newer.
 - A webcam or parking-lot video.
-- Packages listed in requirements.txt.
-- A compatible model file in the Models folder.
+- Packages listed in `requirements.txt`.
+- A compatible model file in the `Models` folder.
 
 ## Setup
 
@@ -24,31 +24,42 @@ Create a virtual environment and install the packages:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\\.venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-
-## Run
+## Run the application
 
 ```bash
 python main.py
 ```
 
-Press q to close the video window.
+Press `q` to close the video window.
 
 ## Configuration
 
-Edit Pricing/config.py to choose the model file, video source, confidence threshold, and parking billing settings. Paths are relative to the project folder.
+Edit `Pricing/config.py` to choose the model file, video source, confidence threshold, and parking billing settings. The current personal configuration uses paths relative to the project folder and selects the V6 checkpoint with Test 4.
 
-## Local validation
+## Full-video validation
 
-The V6 model was checked with the configured Test 4 video. The model loaded, read the first frame, and returned detections for car and free spaces. See LOCAL_VALIDATION.md for the scope and limits.
+Run a headless validation over every frame in the configured video:
+
+```bash
+python tools/run_video_validation.py
+```
+
+The script runs YOLO inference, updates the parking tracker, and writes a dashboard-compatible CSV plus a JSON report under `validation/`. It does not open a video window.
+
+A GitHub Actions workflow runs this validation when relevant files change on `main`, or manually from the Actions tab. Successful runs publish the JSON report and CSV as a downloadable artifact.
+
+**Validation note:** This checks the model and tracking/data-export pipeline over the complete configured video. The existing session billing logic measures elapsed processing time; it does not reconstruct real parking duration from video timestamps. Review simulated revenue separately before treating it as a real-world estimate.
+
+## Previous local check
+
+A local first-frame CPU smoke test confirmed that the V6 model and Test 4 video could be opened and inference could complete. That single-frame result was only a smoke test, not a full-video benchmark.
 
 ## Attribution
 
-This repository is an official fork of the original Smart Parking System by Mohamed Khairy:
+This repository builds on the Smart Parking System project by Mohamed Khairy. The original project and its contributors are credited:
 
 https://github.com/Mohamed-K7airy/Smart-Parking-System
-
-The upstream project and its original contributors are credited. This fork keeps its changes separate from the upstream repository.
