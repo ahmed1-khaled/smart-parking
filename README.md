@@ -1,5 +1,7 @@
 # Smart Parking System
 
+[![Video validation](https://github.com/ahmed1-khaled/Smart-Parking-System/actions/workflows/smart-parking-validation.yml/badge.svg)](https://github.com/ahmed1-khaled/Smart-Parking-System/actions/workflows/smart-parking-validation.yml)
+
 A parking space monitoring project that detects occupied and free spaces, tracks parking sessions, and prepares data for a Power BI dashboard.
 
 ## Main features
