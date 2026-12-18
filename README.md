@@ -1,6 +1,6 @@
 # Smart Parking
 
-[![Video validation](https://github.com/ahmed1-khaled/Smart-Parking-System/actions/workflows/smart-parking-validation.yml/badge.svg)](https://github.com/ahmed1-khaled/Smart-Parking-System/actions/workflows/smart-parking-validation.yml)
+[![Video validation](https://github.com/ahmed1-khaled/smart-parking/actions/workflows/smart-parking-validation.yml/badge.svg)](https://github.com/ahmed1-khaled/smart-parking/actions/workflows/smart-parking-validation.yml)
 
 A parking space monitoring project that detects occupied and free spaces, tracks parking sessions, and prepares data for a Power BI dashboard.
 
@@ -66,4 +66,4 @@ A local first-frame CPU smoke test confirmed that the V6 model and Test 4 video 
 
 This repository builds on the Smart Parking System project by Mohamed Khairy. The original project and its contributors are credited:
 
-https://github.com/Mohamed-K7airy/Smart-Parking-System
+https://github.com/Mohamed-K7airy/smart-parking
